@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meldestelle BS - Option 7</title>
+    <style>
+        /* --- Apple Design System Variables --- */
+        :root {
+            --bg-color: #f5f5f7; /* Apple Light Grey */
+            --card-bg: #ffffff;
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-blue: #0071e3;
+            --accent-hover: #0077ED;
+            --nav-blur: rgba(255, 255, 255, 0.72);
+            --border-radius: 20px;
+            --max-width: 1024px; /* Etwas breiter für Desktop */
+        }
+
+        /* --- Global Reset & Typography --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            letter-spacing: -0.015em;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 52px; /* Apple Standard Nav Height */
+            background: var(--nav-blur);
+            backdrop-filter: saturate(180%) blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-content {
+            width: 100%;
+            max-width: var(--max-width);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            margin-left: 24px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .nav-links a:hover { opacity: 1; color: var(--accent-blue); }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 160px 24px 100px;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.05;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+
+        .hero-desc {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.4;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background-color: var(--accent-blue);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 500;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.02);
+            background-color: var(--accent-hover);
+            box-shadow: 0 10px 20px rgba(0, 113, 227, 0.2);
+        }
+
+        /* --- Bento Grid Layout --- */
+        .grid-section {
+            max-width: var(--max-width);
+            margin: 0 auto 120px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr); /* 12-Spalten Grid */
+            gap: 24px;
+            grid-auto-rows: minmax(300px, auto);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 2px 8px 24px rgba(0,0,0,0.04);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card:hover { transform: translateY(-4px); box-shadow: 4px 12px 32px rgba(0,0,0,0.08); }
+
+        /* Kacheln Spalten-Zuordnung */
+        .card-large { grid-column: span 12; background: white; text-align: center; align-items: center; justify-content: center; min-height: 400px; }
+        .card-medium { grid-column: span 6; }
+        .card-small { grid-column: span 4; }
+
+        .card h3 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            z-index: 2;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 19px;
+            font-weight: 400;
+            z-index: 2;
+        }
+
+        .card-link {
+            margin-top: 20px;
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+        }
+        .card-link::after { content: '›'; margin-left: 6px; font-size: 20px; }
+
+        /* --- Footer --- */
+        footer {
+            background: #f5f5f7;
+            padding: 60px 24px;
+            border-top: 1px solid #d2d2d7;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .footer-content {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h4 { color: var(--text-primary); margin-bottom: 12px; font-size: 12px; }
+        .footer-col p { margin-bottom: 8px; }
+        .footer-col a { color: var(--text-secondary); text-decoration: none; }
+        .footer-col a:hover { text-decoration: underline; }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 900px) {
+            .card-medium { grid-column: span 12; }
+            .card-small { grid-column: span 6; }
+            h1 { font-size: 48px; }
+        }
+        @media (max-width: 600px) {
+            .card-small { grid-column: span 12; }
+            h1 { font-size: 40px; }
+            .hero-sub { font-size: 22px; }
+            .grid-section { gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="nav-logo">Meldestelle BS</a>
+            <div class="nav-links">
+                <a href="#orientierung">Orientierung</a>
+                <a href="#anmeldung">Anmeldung</a>
+                <a href="#kontakt">Kontakt</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Der emotionale Einstieg) -->
+    <section class="hero">
+        <h1 style="margin-top: 20px;">Dein Weg. Deine Zukunft.</h1>
+        <div class="hero-sub">Bildungswege Stuttgart.</div>
+        <p class="hero-desc">
+            Ob Schule, Ausbildung oder Beratung – wir helfen dir, den richtigen Anschluss zu finden. 
+            Einfach, digital und direkt.
+        </p>
+        <a href="#start" class="cta-button">Jetzt starten</a>
+    </section>
+
+    <!-- Bento Grid (Die Inhalte) -->
+    <section class="grid-section" id="start">
+
+        <!-- Großes Feature: Das Haupt-Tool -->
+        <div class="card card-large">
+            <div style="max-width: 500px;">
+                <h3 style="color: #bf4800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;">Option 7</h3>
+                <h3 style="font-size: 44px; margin-bottom: 16px; color:black;">Der Bildungs-Kompass.</h3>
+                <p>Du hast noch keinen Plan? Unser Tool hilft dir in wenigen Schritten, die passende Schulart oder Unterstützung in Stuttgart zu finden.</p>
+                <a href="#" class="cta-button" style="margin-top: 30px;">Option 7 starten</a>
+            </div>
+        </div>
+
+        <!-- Medium: Direkter Kontakt -->
+        <div class="card card-medium">
+            <h3>Persönliche Beratung</h3>
+            <p>Manchmal hilft ein Gespräch mehr als 1000 Klicks. Unsere Experten an der Gewerblichen Schule sind für dich da.</p>
+            <a href="mailto:meldestelle-bs@stuttgart.de" class="card-link">Termin vereinbaren</a>
+        </div>
+
+        <!-- Medium: Info Material -->
+        <div class="card card-medium" style="background: #1d1d1f;">
+            <h3 style="color: white;">Info-Center</h3>
+            <p style="color: #86868b;">Alles was du zur Anmeldung wissen musst. Fristen, Unterlagen und Ansprechpartner.</p>
+            <a href="#" class="card-link" style="color: #2997ff;">Mehr erfahren</a>
+        </div>
+
+        <!-- Small: Quick Links -->
+        <div class="card card-small">
+            <h3>AVdual</h3>
+            <p style="font-size: 15px; margin-top: 8px;">Ausbildungsvorbereitung dual.</p>
+        </div>
+        <div class="card card-small">
+            <h3>BEJ & BVJ</h3>
+            <p style="font-size: 15px; margin-top: 8px;">Berufseinstiegsjahr & Vorbereitung.</p>
+        </div>
+        <div class="card card-small">
+            <h3>2BFS</h3>
+            <p style="font-size: 15px; margin-top: 8px;">Zweijährige Berufsfachschule.</p>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontakt">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Meldestelle</h4>
+                <p>Meldestelle der berufsbildenden Schulen der Stadt Stuttgart</p>
+                <p>Leobener Str. 97<br>70469 Stuttgart</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <p>Tel: 0711/216-60277</p>
+                <p>Fax: 0711/216-60952</p>
+                <p><a href="mailto:meldestelle-bs@stuttgart.de">meldestelle-bs@stuttgart.de</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Rechtliches</h4>
+                <p><a href="#">Impressum</a></p>
+                <p><a href="#">Datenschutz</a></p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px; opacity: 0.5;">
+            &copy; 2026 Meldestelle Berufsbildende Schulen Stuttgart
+        </div>
+    </footer>
+
+</body>
+</html>
